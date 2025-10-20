@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "markitdown"
+version = "0.1.0"
+description = "Convert various document formats to clean, token-efficient Markdown for LLMs"
+readme = "README.md"
+authors = [{ name = "MarkItDown Authors" }]
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = [
+  "beautifulsoup4>=4.12,<5",
+  "markdownify>=0.11",
+  "pdfminer.six>=20221105",
+  "python-docx>=0.8.11",
+  "python-pptx>=0.6.21"
+]
+
+[project.urls]
+Homepage = "https://example.com/markitdown"
+
+[project.scripts]
+markitdown = "markitdown.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["markitdown*"]
